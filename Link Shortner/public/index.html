@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="description" content="Create tidy short links and keep track of every click." />
+    <title>Shortlink Studio — Make links go further</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Shortlink Studio home"><span class="brand-mark">s<span>.</span></span><span>shortlink<span class="brand-light">studio</span></span></a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav><a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a><a class="nav-item" href="#links"><span class="nav-icon">↗</span> My links <span class="nav-count" id="nav-count">0</span></a></nav>
+        <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✳</span><div><strong>Made for sharing</strong><p>Short links, clear insights.</p></div></div><div class="profile"><div class="avatar">S</div><div><strong>My workspace</strong><small>Personal plan</small></div><span class="profile-menu">···</span></div></div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="live-indicator"><i></i> All systems operational</span><button class="icon-button" aria-label="Notifications">♧</button></div></header>
+        <section class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LINKS, AT A GLANCE</div><h1>Make every link <span>go further.</span></h1><p class="intro">A little shorter. A lot more shareable.</p></div><div class="date-chip"><span class="calendar-icon">▦</span><span id="today-label">Today</span><span class="chevron">⌄</span></div></section>
+
+        <section class="create-card" aria-labelledby="create-title"><div class="create-copy"><div class="create-icon">↗</div><div><h2 id="create-title">Shorten a link</h2><p>Paste a long URL and make it easy to share.</p></div></div><form id="create-form" class="create-form"><label class="sr-only" for="url-input">Long URL</label><div class="url-field"><span class="field-link-icon">↗</span><input id="url-input" name="url" type="text" placeholder="Paste your long link here…" autocomplete="url" required /><button id="advanced-toggle" class="advanced-toggle" type="button" aria-expanded="false">Custom alias <span>⌄</span></button><button class="shorten-button" type="submit"><span>Shorten link</span><span class="button-arrow">↗</span></button></div><div class="advanced-row" id="advanced-row" hidden><span class="alias-prefix" id="alias-prefix">yourdomain/</span><input id="alias-input" name="customCode" type="text" maxlength="24" placeholder="your-custom-name" autocomplete="off" /><span class="alias-hint">3–24 letters, numbers, - or _</span></div></form><div class="form-message" id="form-message" role="status" aria-live="polite"></div></section>
+
+        <section class="stats-grid" aria-label="Link statistics"><article class="stat-card"><div class="stat-top"><span>Total clicks</span><span class="stat-symbol clicks-symbol">↗</span></div><div class="stat-value" id="total-clicks">0</div><div class="stat-foot"><span class="stat-dot"></span> Across all your links</div><div class="sparkline" aria-hidden="true"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="M0 24 C10 23 12 19 22 21 S35 14 43 18 S53 12 61 15 S72 9 79 13 S90 5 100 7" /></svg></div></article><article class="stat-card"><div class="stat-top"><span>Active links</span><span class="stat-symbol links-symbol">⌁</span></div><div class="stat-value" id="active-links">0</div><div class="stat-foot"><span class="stat-dot green"></span> Ready to be shared</div><div class="stat-decoration link-decoration"><span>↗</span><span>↗</span><span>↗</span></div></article><article class="stat-card"><div class="stat-top"><span>Top link</span><span class="stat-symbol top-symbol">✳</span></div><div class="top-link-value" id="top-link-value">—</div><div class="stat-foot" id="top-link-foot">Waiting for your first click</div><div class="top-link-rings" aria-hidden="true"><i></i><i></i><i></i></div></article></section>
+
+        <section class="links-panel" id="links"><div class="panel-heading"><div><div class="section-kicker">YOUR LIBRARY</div><h2>Recent links <span class="result-count" id="result-count">0</span></h2></div><div class="panel-controls"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search links…" aria-label="Search links" /></label><button id="refresh-button" class="refresh-button" type="button" aria-label="Refresh links" title="Refresh">↻</button></div></div><div class="table-wrap"><table><thead><tr><th>SHORT LINK</th><th>DESTINATION</th><th>CLICKS</th><th>CREATED</th><th></th></tr></thead><tbody id="links-body"></tbody></table><div class="empty-state" id="empty-state"><div class="empty-art"><span>↗</span><i></i><b></b></div><h3>No links just yet</h3><p>Shorten your first URL above and it’ll show up here.</p></div><div class="no-results" id="no-results" hidden>No links match that search.</div></div><div class="panel-footer"><span id="showing-count">Showing 0 links</span><span>Clicks update automatically when someone visits a short link.</span></div></section>
+        <footer class="page-footer"><span>Shortlink Studio <span class="footer-dot">·</span> Built for the long way around</span><span>Simple links. Better journeys. <span class="footer-star">✳</span></span></footer>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
