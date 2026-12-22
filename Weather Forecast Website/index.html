@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#edf3f7" />
+    <meta name="description" content="A clear, detailed weather forecast for wherever you are." />
+    <title>Atmos — Weather, with a little more clarity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Atmos home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>atmos</span></a>
+        <div class="topbar-note"><span class="live-dot"></span> Your daily forecast, reimagined</div>
+        <button class="icon-button unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit" title="Switch temperature unit">°C</button>
+      </header>
+
+      <main>
+        <section class="intro-row">
+          <div><p class="eyebrow" id="today-label">YOUR LITTLE WINDOW TO THE WORLD</p><h1>Look outside.<br /><span>Anywhere.</span></h1><p class="intro-copy">A breath of fresh air, in forecast form.</p></div>
+          <form class="search-box" id="search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+            <label class="sr-only" for="location-input">Search for a city</label>
+            <input id="location-input" type="search" placeholder="Find a city..." autocomplete="off" />
+            <button class="location-button" id="locate-button" type="button" aria-label="Use my current location" title="Use my current location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12m14.14 0-2.12-2.12M7.05 7.05 4.93 4.93"></path></svg></button>
+            <button class="search-submit" type="submit">Explore</button>
+          </form>
+        </section>
+
+        <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+
+        <section class="weather-layout" aria-label="Weather forecast">
+          <article class="hero-card">
+            <div class="hero-top"><div><p class="card-kicker">RIGHT NOW</p><h2 class="city-name" id="city-name">Loading your sky...</h2><p class="local-date" id="local-date">Getting the latest conditions</p></div><div class="sun-stamp" aria-hidden="true"><span class="sun-core"></span><span class="sun-ray ray-one"></span><span class="sun-ray ray-two"></span><span class="sun-ray ray-three"></span></div></div>
+            <div class="current-weather"><div class="temperature-group"><span class="temperature" id="temperature">--°</span><div class="condition-wrap"><span class="weather-icon current-icon" id="current-icon">☀</span><span class="condition" id="condition">Fetching the forecast</span></div></div><div class="feels-like" id="feels-like">FEELS LIKE --°</div></div>
+            <div class="hero-bottom"><p>Dress for the day<br /><span id="weather-note">A moment while we look outside.</span></p><div class="temp-range"><div class="range-line"><span id="range-fill"></span></div><div><span id="low-high">H --° &nbsp;·&nbsp; L --°</span></div></div></div>
+            <div class="card-decoration" aria-hidden="true"></div>
+          </article>
+
+          <article class="details-card"><div class="section-heading"><div><p class="card-kicker">THE LITTLE DETAILS</p><h2>Today, in a nutshell</h2></div><span class="detail-spark" aria-hidden="true">✳</span></div><div class="detail-grid">
+            <div class="detail-item"><span class="detail-icon humidity-icon">〰</span><div><span class="detail-label">Humidity</span><strong id="humidity">--%</strong></div></div>
+            <div class="detail-item"><span class="detail-icon wind-icon">↗</span><div><span class="detail-label">Wind</span><strong id="wind">-- km/h</strong></div></div>
+            <div class="detail-item"><span class="detail-icon uv-icon">☼</span><div><span class="detail-label">UV index</span><strong id="uv">-- <small>—</small></strong></div></div>
+            <div class="detail-item"><span class="detail-icon rain-icon">◌</span><div><span class="detail-label">Rain chance</span><strong id="rain">--%</strong></div></div>
+          </div><div class="sunset-note"><span aria-hidden="true">☼</span><p>Golden hour <strong id="sunset">around --</strong></p><span class="sunset-arrow" aria-hidden="true">↗</span></div></article>
+        </section>
+
+        <section class="forecast-section"><div class="forecast-heading"><div><p class="card-kicker">A FEW DAYS AHEAD</p><h2>Coming up</h2></div><p class="forecast-aside">Little plans start with knowing the sky.</p></div><div class="forecast-list" id="forecast-list"><div class="forecast-loading">Laying out the week<span>· · ·</span></div></div></section>
+      </main>
+      <footer><span>Made for wherever you are.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> <span class="footer-flower">✳</span></span></footer>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
